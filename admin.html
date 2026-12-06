@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>VideoHub Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+<header class="header">
+  <a class="logo" href="index.html">Video<span>Hub</span></a>
+  <a class="admin-link" href="index.html">View Website</a>
+</header>
+<main class="container admin-container">
+  <section id="loginPanel" class="admin-login">
+    <p class="eyebrow">CONTROL CENTER</p>
+    <h1>Admin Login</h1>
+    <p class="muted">Enter your demo administrator credentials.</p>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" required placeholder="Username">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Password">
+      <button type="submit" class="full-btn">Login</button>
+      <p id="loginMessage" role="alert"></p>
+    </form>
+    <p class="notice">First-time demo login: <b>admin</b> / <b>123456</b>. Change it after logging in. This client-side login is not secure for a public production website.</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="dashboard-heading">
+      <div><p class="eyebrow">VIDEOHUB CONTROL CENTER</p><h1>Admin Dashboard</h1><p class="muted">Manage local demo content and settings.</p></div>
+      <button class="danger-btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card"><span>Total videos</span><strong id="totalVideos">0</strong></article>
+      <article class="stat-card"><span>Total views</span><strong id="totalViews">0</strong></article>
+      <article class="stat-card"><span>Membership status</span><strong id="memberState">Free</strong></article>
+    </div>
+
+    <div class="admin-grid">
+      <section class="panel">
+        <h2 id="formHeading">Add New Video</h2>
+        <form id="videoForm">
+          <input type="hidden" id="editId">
+          <label for="videoTitle">Video title</label><input id="videoTitle" required maxlength="100" placeholder="Video title">
+          <label for="videoCategory">Category</label>
+          <select id="videoCategory"><option>Entertainment</option><option>Technology</option><option>Education</option><option>Sports</option></select>
+          <label for="videoImage">Thumbnail image URL</label><input id="videoImage" type="url" required placeholder="https://example.com/image.jpg">
+          <label for="videoUrl">Video URL (MP4 or supported embed URL)</label><input id="videoUrl" type="url" required placeholder="https://example.com/video.mp4">
+          <label for="videoDescription">Description</label><textarea id="videoDescription" rows="4" required placeholder="Write a short description"></textarea>
+          <div class="form-actions"><button type="submit" id="saveVideoBtn">Add Video</button><button type="button" class="secondary-btn" onclick="resetVideoForm()">Clear</button></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Website Settings</h2>
+        <div class="setting-row"><div><b>Advertisement display</b><p class="muted">Show or hide ad placeholders for free visitors.</p></div><label class="switch"><input id="adsToggle" type="checkbox"><span></span></label></div>
+        <hr>
+        <h3>Change Admin Password</h3>
+        <form id="passwordForm">
+          <label for="oldPassword">Current password</label><input id="oldPassword" type="password" required>
+          <label for="newPassword">New password (min. 6 characters)</label><input id="newPassword" type="password" minlength="6" required>
+          <button type="submit">Update Password</button>
+        </form>
+        <hr>
+        <h3>Backup & Restore</h3>
+        <p class="muted">Export or import this browser's demo video data.</p>
+        <div class="form-actions"><button type="button" onclick="exportBackup()">Export Backup</button><label class="file-button">Import Backup<input id="importFile" type="file" accept="application/json"></label></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading"><h2>Manage Videos</h2><span id="videoCountLabel" class="muted"></span></div>
+      <div id="adminVideoList" class="admin-video-list"></div>
+    </section>
+    <p class="notice">Important: all dashboard changes are saved only in this browser's LocalStorage. They are not shared with other visitors or devices. This demo has no real user accounts, server database, payment gateway, or secure admin authentication.</p>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
